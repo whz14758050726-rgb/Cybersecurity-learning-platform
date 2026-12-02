@@ -1,0 +1,46 @@
+{
+  "name": "xiaodi-course-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "网络安全初学者结构化自学站（方案二）第一版骨架",
+  "scripts": {
+    "start": "docusaurus start --host 0.0.0.0 --port 3000",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve --host 0.0.0.0 --port 3000",
+    "clear": "docusaurus clear",
+    "gen:content": "node scripts/generate-content.mjs",
+    "sync:lessons": "node scripts/sync-lessons.mjs",
+    "db:sqlite": "node --no-warnings scripts/init-sqlite.mjs",
+    "check": "node scripts/check-content.mjs",
+    "prestart": "node scripts/sync-lessons.mjs",
+    "prebuild": "node scripts/sync-lessons.mjs"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.0.0",
+    "prism-react-renderer": "^2.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "gray-matter": "^4.0.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.5%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 3 chrome version",
+      "last 3 firefox version",
+      "last 5 safari version"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0"
+  }
+}
