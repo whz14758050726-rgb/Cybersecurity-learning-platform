@@ -76,7 +76,7 @@ for (const p of paths) {
   }
 }
 sql.push('');
-sql.push(`INSERT INTO labs (id,title,env_note,objectives,lesson_id) VALUES ('lab-guestbook','结课作业：带登录、留言、上传的小应用并逐项加固','只在本机或自建环境运行自己写的应用；不得对他人系统测试。','用 PHP 或 Python 自己写一个小应用，再按 M03 学到的机制逐项加固，提交代码仓库链接和加固说明。',NULL) ON CONFLICT (id) DO UPDATE SET title=excluded.title, env_note=excluded.env_note, objectives=excluded.objectives;`);
+sql.push(`INSERT INTO labs (id,title,env_note,objectives,lesson_id) VALUES ('lab-guestbook','结课作业：做一个留言板，再把它做得更安全','在自己的电脑或自己搭的环境里运行留言板。','用 PHP 或 Python 写一个能登录、留言和上传文件的小应用。用 M03 学过的办法一项项把它做得更安全，再提交代码和修改说明的链接。',NULL) ON CONFLICT (id) DO UPDATE SET title=excluded.title, env_note=excluded.env_note, objectives=excluded.objectives;`);
 sql.push(`INSERT INTO quizzes (id,lesson_id,title,pass_score,max_attempts,is_gate) VALUES ('q-ethics',NULL,'伦理测验（10 题，满分才通过）',100,NULL,TRUE) ON CONFLICT (id) DO UPDATE SET title=excluded.title, pass_score=excluded.pass_score, is_gate=excluded.is_gate;`);
 sql.push('');
 fs.mkdirSync(path.join(root, 'db/seed'), { recursive: true });

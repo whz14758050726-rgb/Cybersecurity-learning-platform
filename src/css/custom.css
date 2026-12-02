@@ -183,7 +183,7 @@ input[type="checkbox"] {
   overflow: auto;
   border: 0;
   color: var(--xd-ink);
-  background: var(--ifm-background-color, #fff);
+  background: #fff;
   box-shadow: -8px 0 32px rgb(31 36 48 / 16%);
   transform: translateX(100%);
   transition: transform .25s ease-out;

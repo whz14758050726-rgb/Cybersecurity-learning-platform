@@ -9,7 +9,7 @@ const docsCommon = {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: '网络安全初学者自学站',
-  tagline: '按路径整理的网络安全自学笔记',
+  tagline: '跟着视频从零学网络安全',
   favicon: 'img/favicon.svg',
   url: 'https://whz14758050726-rgb.github.io',
   baseUrl: '/Cybersecurity-learning-platform/',

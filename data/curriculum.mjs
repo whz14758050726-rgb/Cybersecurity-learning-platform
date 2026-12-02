@@ -9,42 +9,42 @@ export const VIDEO_URL_PLACEHOLDER = `${VIDEO_BASE}?p=__`;
 
 // visibility: core | elective | advanced
 export const modules = [
-  { id: 'M01', title: '基础入门', days: [1, 11], visibility: 'core', path: '初学者主路径', phase1: '全部课时页',
-    summary: '从 Web 应用架构、网络协议、抓包与加密基础讲起，建立后续所有模块共用的概念地图。' },
-  { id: 'M02', title: '信息打点', days: [12, 21], visibility: 'elective', path: '应用安全', phase1: '只放模块页和目录',
-    summary: '从防守视角理解企业对外暴露面：资产、指纹、泄漏渠道与监控。第一期仅提供目录。' },
-  { id: 'M03', title: '安全开发', days: [22, 40], visibility: 'core', path: '初学者主路径', phase1: '全部课时页',
-    summary: '通过 PHP、JS、JavaEE 三条线的小应用，理解常见机制（会话、上传、模板、序列化、鉴权）及其安全设计与加固。' },
-  { id: 'M04', title: 'Web 攻防', days: [41, 77], visibility: 'elective', path: '应用安全', phase1: '1 篇自写「Web 安全概念导读」+ 目录',
-    summary: '按漏洞类别理解 Web 应用常见问题的成因。第一期有 1 篇概念导读和目录。', prerequisites: ['M01', 'M03'] },
+  { id: 'M01', title: '基础入门', days: [1, 11], visibility: 'core', path: '初学者主路径', phase1: '课时页已列齐',
+    summary: '先看网站由哪些部分组成，再学电脑按什么规则通信、怎么看传输的数据（抓包），以及怎么用加密保护数据。后面的课会用到这些基础。' },
+  { id: 'M02', title: '信息打点', days: [12, 21], visibility: 'elective', path: '应用安全', phase1: '只有模块介绍和目录',
+    summary: '从防守的角度看企业有哪些入口能从外面访问。了解哪些设备和服务要留意，怎么认出它们，信息可能从哪儿漏出去，以及平时怎么盯着这些入口。目前只有目录。' },
+  { id: 'M03', title: '安全开发', days: [22, 40], visibility: 'core', path: '初学者主路径', phase1: '课时页已列齐',
+    summary: '通过 PHP、JS（JavaScript）和 JavaEE（用 Java 写企业应用的一套规范）写的小应用，看看网站怎么记住登录状态（会话）、接收文件、用模板生成页面、把程序里的数据转成能保存或传送的格式（序列化），以及检查谁能做什么。再看怎么把这些功能做得更安全。' },
+  { id: 'M04', title: 'Web 攻防', days: [41, 77], visibility: 'elective', path: '应用安全', phase1: '有 1 篇网站安全入门说明和目录',
+    summary: '看看网站常见的安全问题是怎么来的。目前有一篇入门说明和目录。', prerequisites: ['M01', 'M03'] },
   { id: 'M05', title: '服务攻防', days: [78, 84], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: '常见服务组件的安全配置与风险认识。第一期仅提供目录。', prerequisites: ['M01'] },
+    summary: '看看常用的网络服务有哪些风险，以及怎么设置得更安全。目前只有目录。', prerequisites: ['M01'] },
   { id: 'M06', title: 'APP 攻防', days: [85, 90], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: '移动应用的安全模型与加固思路。第一期仅提供目录。', prerequisites: ['M01'] },
+    summary: '看看手机应用（APP）怎么保护数据和功能，以及怎么让这些保护更可靠。目前只有目录。', prerequisites: ['M01'] },
   { id: 'M07', title: 'API 安全', days: [91, 91], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: 'API 的鉴权、授权与暴露面管理。第一期仅提供目录。', prerequisites: ['M03'] },
+    summary: 'API 是程序之间交换数据或调用功能的接口。这部分讲怎么确认是谁在调用、对方能做什么，以及哪些接口需要对外开放。目前只有目录。', prerequisites: ['M03'] },
   { id: 'M08', title: '系统安全', days: [92, 92], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: '操作系统层面的基线与加固概览。第一期仅提供目录。', prerequisites: ['M01'] },
+    summary: '看看操作系统应当有哪些基本的安全设置，以及还能怎么加强保护。目前只有目录。', prerequisites: ['M01'] },
   { id: 'M09', title: '云安全', days: [93, 100], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: '云上资源的访问控制、配置风险与审计。第一期仅提供目录。', prerequisites: ['M01'] },
+    summary: '看看云上的资源谁能用、设置错了有什么风险，以及怎么查使用记录。目前只有目录。', prerequisites: ['M01'] },
   { id: 'M10', title: '漏洞发现', days: [101, 104], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: '发现与验证漏洞的方法论与流程。第一期仅提供目录。', prerequisites: ['M04'] },
+    summary: '介绍找安全漏洞的一般步骤，以及怎么确认问题确实存在。目前只有目录。', prerequisites: ['M04'] },
   { id: 'M11', title: '代码审计', days: [105, 130], visibility: 'elective', path: '应用安全（安全开发进阶）', phase1: '目录',
-    summary: '读代码找安全缺陷的思路，是安全开发的进阶。第二期候选接在 M03 之后。', prerequisites: ['M03'] },
+    summary: '学着读代码，找出里面可能有的安全问题。这是安全开发的下一步，第二期可能接在 M03 后面。', prerequisites: ['M03'] },
   { id: 'M12', title: '权限提升', days: [131, 143], visibility: 'advanced', path: '进阶', phase1: '目录',
-    summary: '权限提升。第一期为目录。', prerequisites: ['M08'] },
+    summary: '权限提升指拿到原来没有的操作权限。目前只有目录。', prerequisites: ['M08'] },
   { id: 'M13', title: '免杀对抗', days: [144, 167], visibility: 'advanced', path: '进阶', phase1: '目录',
-    summary: '免杀相关概念。第一期为目录。', prerequisites: ['M08'] },
+    summary: '介绍免杀，也就是躲过安全软件检测的相关概念。目前只有目录。', prerequisites: ['M08'] },
   { id: 'M14', title: '内网域渗透', days: [168, 200], visibility: 'advanced', path: '进阶', phase1: '目录',
-    summary: '内网与域环境。第一期为目录。', prerequisites: ['M12'] },
+    summary: '介绍内网（组织内部用的网络）和域（集中管理电脑和账号的一种方式）。目前只有目录。', prerequisites: ['M12'] },
   { id: 'M15', title: '红队 APT', days: [201, 212], visibility: 'advanced', path: '进阶', phase1: '目录',
-    summary: '红队与 APT 相关概念。第一期为目录。', prerequisites: ['M14'] },
-  { id: 'M16', title: '蓝队技能', days: [213, 238], visibility: 'core', path: '蓝队路径', phase1: '模块页 + 课时骨架 + 3 篇完整课时',
-    summary: '应急响应、日志分析、检测规则与溯源报告：把攻击知识转化为检测与处置能力。', prerequisites: ['M01'] },
-  { id: 'M17', title: 'SRC 与技术分享', days: [239, 240], visibility: 'elective', path: '应用安全收尾', phase1: '目录 + 正规 SRC 规则导读',
-    summary: '漏洞披露与 SRC 平台规则的正确读法，以及技术分享。（含附赠内容，课程日 239–240 及附赠）', extraDays: '及附赠' },
+    summary: '红队会模拟攻击来检查防护，APT 指持续较长时间、有明确目标的攻击。这部分介绍两者的基本概念，目前只有目录。', prerequisites: ['M14'] },
+  { id: 'M16', title: '蓝队技能', days: [213, 238], visibility: 'core', path: '蓝队路径', phase1: '已有课时页，计划补齐其中 3 篇笔记',
+    summary: '蓝队负责防守。这部分讲发现安全问题后怎么处理、怎么看系统留下的记录（日志）、怎么定规则来发现异常，以及怎么写报告说明问题从哪儿开始。', prerequisites: ['M01'] },
+  { id: 'M17', title: 'SRC 与技术分享', days: [239, 240], visibility: 'elective', path: '应用安全收尾', phase1: '目录和 SRC 规则入门说明',
+    summary: '看看怎么报告漏洞、怎么看 SRC（安全应急响应中心）的平台规则，还有技术分享。对应第 239–240 天，另有附赠内容。', extraDays: '及附赠' },
   { id: 'M18', title: '学习路线资源', days: [241, 244], visibility: 'elective', path: '全部', phase1: '目录',
-    summary: '目录末尾 4 讲的学习路线与资源。课程日编号文档未给出，暂以 241–244 占位（TODO：核对）。', daysTodo: true },
+    summary: '最后 4 讲介绍接下来怎么学、有哪些资料可用。原目录没写是第几天，这里先记为第 241–244 天，等核对后再确认。', daysTodo: true },
 ];
 
 const dur = (await import('node:fs')).readFileSync(new URL('./durations.json', import.meta.url), 'utf8');
@@ -147,7 +147,7 @@ m16.forEach(([a, b, t, kind], i) => {
     prerequisites: i === 0 ? [] : [`m16-d${m16[i - 1][0]}`],
     estimatedMinutes: 120, contentStatus: 'stub', optional: adv,
     sample: kind === 'full', // 第二期要写成完整样板
-    note: kind === 'full' ? '第一期计划写成完整样板课时（此处仍为骨架，TODO）。' : '',
+    note: kind === 'full' ? '这节课的笔记还没写，计划补成一篇完整笔记。' : '',
   });
 });
 
@@ -156,7 +156,7 @@ lessons.push({
   id: 'm04-intro', module: 'M04', title: 'Web 安全概念导读（自写）', courseDay: 41,
   videoDuration: '', visibility: 'elective', level: 1, prerequisites: ['m01-d10'],
   estimatedMinutes: 60, contentStatus: 'stub', optional: false, selfWritten: true,
-  note: '自写导读：按 OWASP Top 10 讲每类问题的成因和防御，并指向 M04 对应课程日作为选修延伸。',
+  note: '这篇入门说明按 OWASP Top 10（网站常见安全风险清单）讲问题怎么发生、怎么防。想继续学，可以看 M04 对应的课。',
 });
 
 export const ethics = [
@@ -165,16 +165,16 @@ export const ethics = [
 
 export const paths = [
   { id: 'p-beginner', title: '初学者主路径', visibility: 'core',
-    description: '基础入门 → 安全开发 → 结课作业（lab-guestbook）。',
+    description: '先学基础入门（M01），再学安全开发（M03），最后做结课作业。',
     items: ['m:M01', 'm:M03', 'lab:lab-guestbook'] },
   { id: 'p-appsec', title: '应用安全路径', visibility: 'elective',
-    description: '在主路径之后，选修 M02、M04–M11 与 M17。第一期只有目录和 1 篇 Web 概念导读。',
+    description: '学完初学者主路径后，可以从 M02、M04–M11 和 M17 选着看。目前有目录和一篇网站安全入门说明。',
     items: ['m:M02', 'm:M04', 'm:M05', 'm:M06', 'm:M07', 'm:M08', 'm:M09', 'm:M10', 'm:M11', 'm:M17'] },
   { id: 'p-blue', title: '蓝队路径', visibility: 'core',
-    description: '应急响应、日志分析、检测规则与溯源报告。第一期 16 个课时骨架（含 3 篇计划写成完整样板）。',
+    description: '蓝队负责防守。这条路线讲怎么处理安全问题、看系统记录、发现异常，以及写报告说明问题从哪儿开始。目前有 16 个课时页，计划补齐其中 3 篇笔记。',
     items: ['m:M16'] },
   { id: 'p-advanced', title: '进阶路径', visibility: 'advanced',
-    description: '权限提升、免杀、内网与红队相关模块。第一期为目录。',
+    description: '这条路线包括权限提升（拿到原来没有的操作权限）、免杀（躲过安全软件检测）、内网（组织内部的网络）和红队（模拟攻击来检查防护）。目前只有目录。',
     items: ['m:M12', 'm:M13', 'm:M14', 'm:M15'] },
 ];
 

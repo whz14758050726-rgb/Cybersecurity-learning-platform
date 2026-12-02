@@ -30,12 +30,12 @@ sidebar_position: 0
 
 # 课程模块总览
 
-18 个模块，可见性分三档：**核心**、**选修**（标注前置）、**进阶**。
+这里有 18 个模块（每个模块是一组课）。**必学**可以先看，**选学**可以按兴趣挑。选学模块会标出建议先看哪些课。**进阶**适合有基础后再看。
 
 <ModuleTable />
 
-:::info 第一期状态
-M01、M03 为全部课时页（draft）；M16 为课时骨架（stub）；M04 有 1 篇自写导读；其余模块只有模块页和课程日目录。
+:::info 现在能看什么
+M01 和 M03 的课时页已列齐。M16 的课时页已建好，笔记还没写。M04 有一篇本站写的入门说明。其余模块只有模块介绍和目录。
 :::
 `);
 
@@ -77,7 +77,6 @@ for (const [i, l] of lessons.entries()) {
   const dir = path.join(out, l.module.toLowerCase());
   const pos = lessons.filter((x) => x.module === l.module).indexOf(l) + 1;
   const dayLabel = Array.isArray(l.courseDay) ? `${l.courseDay[0]}–${l.courseDay[1]}` : l.courseDay;
-  const topic = l.title;
   const fm = [
     '---',
     `id: ${l.id}`,
@@ -94,9 +93,9 @@ for (const [i, l] of lessons.entries()) {
     `prerequisites: ${flow(l.prerequisites)}`,
     `estimatedMinutes: ${l.estimatedMinutes}`,
     'objectives:',
-    `  - ${q(`TODO：用自己的话说明「${topic}」要解决什么问题`)}`,
-    `  - ${q('TODO：说清本讲 2–3 个核心概念及相互关系')}`,
-    `  - ${q('TODO：能指出本讲涉及的一处常见安全风险及其成因')}`,
+    `  - ${q('看完后，试着用自己的话说说这节课讲了什么问题。')}`,
+    `  - ${q('挑两三个新词，说说它们各是什么意思，有什么关系。')}`,
+    `  - ${q('试着说出课里提到的一种安全风险，以及它是怎么来的。')}`,
     'keyMoments: []',
     `keywords: ${flow(TOPIC_KW(l.title.replace(/^[^：]*：/, '')))}`,
     `quizId: ${l.quizId ? q(l.quizId) : '""'}`,
@@ -112,8 +111,8 @@ for (const [i, l] of lessons.entries()) {
 
 ## 本讲在讲什么
 
-:::note TODO
-用 3–5 句话写本讲摘要。
+:::note 笔记还没写
+先看视频。学完可以在课页上方打勾。
 :::
 
 ## 核心重点时间段
@@ -122,8 +121,8 @@ for (const [i, l] of lessons.entries()) {
 
 ## 关键点总结
 
-:::note TODO
-列出本讲关键点。
+:::note 要点还没整理
+看完可以记下你觉得最重要的几句话。
 :::
 
 ## 自测

@@ -5,18 +5,18 @@ import { VisBadge } from '../components';
 import modules from '../data/modules.json';
 
 const entries = [
-  { title: '初学者主路径', to: '/paths', vis: 'core', desc: '基础入门（M01）→ 安全开发（M03）→ 结课作业。' },
-  { title: '应用安全路径', to: '/paths', vis: 'elective', desc: '信息打点、Web、服务、APP、云、代码审计等选修模块（第一期仅目录）。' },
-  { title: '蓝队路径', to: '/paths', vis: 'core', desc: '应急响应、日志分析、检测规则与溯源报告（第一期为骨架）。' },
+  { title: '初学者主路径', to: '/paths', vis: 'core', desc: '先学基础入门（M01），再学安全开发（M03），最后做结课作业。' },
+  { title: '应用安全路径', to: '/paths', vis: 'elective', desc: '学完基础后可以挑着看。比如企业有哪些对外入口，网站、手机应用和云服务怎么保护，怎么从代码里找问题。先从目录选课。' },
+  { title: '蓝队路径', to: '/paths', vis: 'core', desc: '蓝队负责防守。这里讲怎么处理安全问题、查系统记录、发现异常，以及写报告说明问题从哪儿开始。目前只有目录和占位页，笔记还没写。' },
 ];
 
 export default function Home() {
   return (
-    <Layout title="首页" description="网络安全初学者结构化自学站">
+    <Layout title="首页" description="从零开始学网络安全">
       <header className="xd-hero">
         <div className="xd-hero-inner">
-          <h1>网络安全初学者自学站</h1>
-          <p>把一套公开的网络安全视频课程，整理成有顺序、有进度的自学笔记。</p>
+          <h1>网络安全，从零开始</h1>
+          <p>我们把一套公开的网络安全视频按顺序排好了。你可以跟着看，学完一课就打个勾。</p>
           <Link className="button button--primary button--lg" to="/paths">查看学习路径</Link>{' '}
           <Link className="button button--secondary button--lg" to="/modules/m01/m01-d01">从第 1 天开始</Link>
         </div>
@@ -38,15 +38,15 @@ export default function Home() {
             <Link className="xd-mod" to={m.path} key={m.id}>
               <div className="xd-mod-id">{m.id}</div>
               <div className="xd-mod-title">{m.title}</div>
-              <div className="xd-mod-meta"><span>课程日 {m.days}</span><VisBadge v={m.visibility} /></div>
+              <div className="xd-mod-meta"><span>第 {m.days} 天</span><VisBadge v={m.visibility} /></div>
             </Link>
           ))}
         </div>
-        <h2>本期公告</h2>
+        <h2>现在可以学到哪儿</h2>
         <div className="xd-box todo">
           <p style={{ marginBottom: 0 }}>
-            <strong>第一版：</strong>M01 第 1 天已有笔记，其余 M01 / M03 课时仍是占位；视频分 P 号除第 1 天外待核对。
-            「我的学习」目前使用本机 localStorage 保存进度，尚未接入登录。
+            <strong>第一版：</strong>M01 第 1 天已经有笔记。M01 和 M03 的其他课时还没写笔记。除了第 1 天，其他课时在 B 站合集里对应哪一集还要核对。
+            「我的学习」现在把进度存在你正在用的浏览器里，登录功能还没开。
           </p>
         </div>
         <p>

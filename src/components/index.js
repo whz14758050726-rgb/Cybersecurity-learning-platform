@@ -7,8 +7,8 @@ import modulesData from '@site/src/data/modules.json';
 import { parseClock, videoUrlAt } from '@site/src/lib/clock.mjs';
 import { useProgress, useSegments } from './storage';
 
-const VIS = { core: '核心', elective: '选修', advanced: '进阶' };
-const STATUS = { stub: 'stub 骨架', draft: 'draft 草稿', reviewed: 'reviewed 已审' };
+const VIS = { core: '必学', elective: '选学', advanced: '进阶' };
+const STATUS = { stub: '笔记还没写', draft: '笔记是初稿', reviewed: '笔记已检查' };
 const BASE_VIDEO = 'https://www.bilibili.com/video/BV123yAYMEwb/';
 const LEVEL = { 1: '入门', 2: '进阶', 3: '高阶' };
 
@@ -62,7 +62,7 @@ export function LessonHeader() {
   const verified = !!fm.videoVerified && !!partMatch;
   const videoHref = verified ? videoUrl : BASE_VIDEO;
   const linkText = verified
-    ? `B 站第 ${partMatch[1]} P${fm.videoTitle ? '：' + fm.videoTitle : ''}`
+    ? `B 站合集第 ${partMatch[1]} 集${fm.videoTitle ? '：' + fm.videoTitle : ''}`
     : 'B 站合集';
   return (
     <div className="xd-box">
@@ -88,18 +88,18 @@ export function LessonHeader() {
       <p>
         <strong>视频：</strong>
         <a href={videoHref} target="_blank" rel="noopener noreferrer">{linkText}</a>
-        {fm.videoDuration ? `，本讲时长 ${fm.videoDuration}` : ''}
-        {!verified && '（分 P 号待补）'}
+        {fm.videoDuration ? `，视频长 ${fm.videoDuration}` : ''}
+        {!verified && '（对应集数还没核对）'}
       </p>
       {fm.prerequisites?.length > 0 && (
         <p>
-          <strong>前置：</strong>
+          <strong>建议先看</strong>{' '}
           {fm.prerequisites.map((p, i) => (
             <span key={p}>{i > 0 && '、'}{lessonById[p] ? <Link to={lessonById[p].path}>{p}</Link> : p}</span>
           ))}
         </p>
       )}
-      <strong>学完能解释</strong>
+      <strong>看完你应该能</strong>
       <ul>{(fm.objectives || []).map((o) => <li key={o}>{o}</li>)}</ul>
       {fm.keyPoints?.length > 0 && (
         <ul>{fm.keyPoints.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -107,7 +107,7 @@ export function LessonHeader() {
       {fm.keywords?.length > 0 && <p><strong>关键词：</strong>{fm.keywords.join(' · ')}</p>}
       {fm.labId && (
         <p style={{ marginBottom: 0 }}>
-          <small>关联实验：<Link to={`/labs/${fm.labId}`}>{fm.labId}</Link></small>
+          <small>配套实验 <Link to={`/labs/${fm.labId}`}>{fm.labId}</Link></small>
         </p>
       )}
     </div>
@@ -118,10 +118,10 @@ export function QuizPlaceholder() {
   const { frontMatter: fm } = useDoc();
   return (
     <div className="xd-box todo">
-      <strong>📝 自测（占位）</strong>
+      <strong>📝 自测题</strong>
       <p style={{ marginBottom: 0 }}>
-        TODO：每篇 3–5 道自测题（单选 / 多选 / 判断）。{fm.quizId ? <>quizId：<code>{fm.quizId}</code>。</> : '本讲暂无测验。'}
-        题库与判分将由数据库函数完成（见 <code>db/supabase/migrations/0001_init.sql</code>），前端不会拿到答案。
+        计划每课放 3–5 题，有单选、多选和判断题。{fm.quizId ? <>题组编号 <code>{fm.quizId}</code>。</> : '这节课还没有自测题。'}
+        以后答完题，网站会在后台判分。
       </p>
     </div>
   );
@@ -237,19 +237,19 @@ export function ModuleOverview() {
       <div className="badge-row">
         <VisBadge v={fm.visibility} />
         <span className="xd-badge">{fm.moduleId}</span>
-        <span className="xd-badge">课程日 {days}{fm.courseDaysTodo ? '（TODO 核对）' : ''}</span>
-        <span className="xd-badge">路径：{fm.pathBelongs}</span>
-        <span className="xd-badge">第一期：{fm.phase1Status}</span>
+        <span className="xd-badge">第 {days} 天{fm.courseDaysTodo ? '（天数还没核对）' : ''}</span>
+        <span className="xd-badge">学习路线 · {fm.pathBelongs}</span>
+        <span className="xd-badge">目前 · {fm.phase1Status}</span>
       </div>
       <p>{fm.summary}</p>
-      {fm.prerequisites?.length > 0 && <p><strong>建议前置模块：</strong>{fm.prerequisites.map((p, i) => <span key={p}>{i > 0 && '、'}<Link to={`/modules/${p.toLowerCase()}`}>{p}</Link></span>)}</p>}
+      {fm.prerequisites?.length > 0 && <p><strong>建议先学</strong> {fm.prerequisites.map((p, i) => <span key={p}>{i > 0 && '、'}<Link to={`/modules/${p.toLowerCase()}`}>{p}</Link></span>)}</p>}
       {items.length > 0 ? (
         <>
-          <p>模块进度（必修课时完成比例，本机）：{done}/{required.length}</p>
+          <p>这台设备上已学完的必学课有 {done}/{required.length} 节</p>
           <div className="xd-progress-bar"><div style={{ width: `${pct}%` }} /></div>
-          <h2>课时列表</h2>
+          <h2>课时目录</h2>
           <table>
-            <thead><tr><th>学完</th><th>课程日</th><th>课时</th><th>状态</th><th>我的进度</th></tr></thead>
+            <thead><tr><th>学完</th><th>第几天</th><th>课时</th><th>笔记状态</th><th>我的进度</th></tr></thead>
             <tbody>
               {items.map((l) => (
                 <tr key={l.id}>
@@ -265,10 +265,10 @@ export function ModuleOverview() {
         </>
       ) : (
         <div className="xd-box todo">
-          <strong>目录（课时页第一期不做）</strong>
+          <strong>目前只有目录</strong>
           <p>
-            本模块对应课程第 {days} 天{mod?.daysTodo ? '（课程日编号文档未给出，TODO：核对）' : ''}，共 {Array.isArray(fm.courseDays) ? fm.courseDays[1] - fm.courseDays[0] + 1 : 1} 讲。
-            TODO：逐讲核对分 P 目录后补「课时目录」，课时页在第二期按需展开。
+            这组课对应第 {days} 天{mod?.daysTodo ? '（原目录没写天数，这里先暂记）' : ''}，共 {Array.isArray(fm.courseDays) ? fm.courseDays[1] - fm.courseDays[0] + 1 : 1} 讲。
+            核对每讲在 B 站合集里对应哪一集后，会补上课时目录。第二期会按需要补课时页。
           </p>
           <p style={{ marginBottom: 0 }}>视频：<a href={BASE_VIDEO} target="_blank" rel="noopener noreferrer">B 站合集</a></p>
         </div>
@@ -280,7 +280,7 @@ export function ModuleOverview() {
 export function ModuleTable() {
   return (
     <table>
-      <thead><tr><th>编号</th><th>模块</th><th>课程日</th><th>可见性</th><th>路径归属</th><th>第一期状态</th></tr></thead>
+      <thead><tr><th>编号</th><th>模块</th><th>第几天</th><th>怎么选</th><th>学习路线</th><th>现在有什么</th></tr></thead>
       <tbody>
         {modulesData.map((m) => (
           <tr key={m.id}>
@@ -289,7 +289,7 @@ export function ModuleTable() {
             <td>{m.days}{m.daysTodo ? '*' : ''}</td>
             <td><VisBadge v={m.visibility} /></td>
             <td>{m.pathBelongs}</td>
-            <td>{m.phase1}（课时页 {m.lessonCount}）</td>
+            <td>{m.phase1}（{m.lessonCount} 个课时页）</td>
           </tr>
         ))}
       </tbody>

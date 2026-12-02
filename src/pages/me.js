@@ -17,10 +17,10 @@ export default function Me() {
       <main className="container margin-vert--lg">
         <h1>我的学习</h1>
         <div className="xd-box todo">
-          <strong>占位页：</strong>尚未接入登录与数据库。目前进度只保存在这台设备的浏览器 localStorage 里（清除浏览器数据会丢失）。
-          以后接入 Supabase 后，这里会显示进度、测验成绩、实验提交和笔记链接（见 <code>db/</code>）。
+          <strong>进度存在哪里</strong> 现在进度只存在这台设备的浏览器里。清除浏览器的站点数据后，进度也会清掉。登录功能还没开。
+          以后接上 Supabase（用来存学习记录的服务），这里会显示进度、测验成绩、交过的实验和笔记链接。
         </div>
-        <h2>模块进度（必修课时完成比例）</h2>
+        <h2>各模块的必学课进度</h2>
         <table>
           <thead><tr><th>模块</th><th>完成</th><th>进度</th></tr></thead>
           <tbody>
@@ -34,7 +34,7 @@ export default function Me() {
           </tbody>
         </table>
         <h2>测验成绩 / 实验提交 / 笔记</h2>
-        <p>TODO：接入后展示。实验提交只存仓库 / 报告链接，不存附件。</p>
+        <p>这里以后会显示这些记录。交实验时，只需填代码仓库和报告的链接。</p>
         <button className="button button--secondary" onClick={() => { if (window.confirm('清除本机保存的学习进度？')) reset(); }}>清除本机进度</button>
       </main>
     </Layout>
