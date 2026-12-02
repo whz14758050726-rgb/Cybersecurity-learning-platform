@@ -41,7 +41,7 @@ const config = {
   ],
 
   themeConfig: {
-    colorMode: { respectPrefersColorScheme: true },
+    colorMode: { defaultMode: 'light', respectPrefersColorScheme: false },
     navbar: {
       title: '安全自学站',
       logo: { alt: 'logo', src: 'img/favicon.svg' },

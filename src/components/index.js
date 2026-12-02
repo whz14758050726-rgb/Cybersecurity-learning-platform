@@ -117,7 +117,7 @@ export function KeyMoments() {
   const moments = Array.isArray(fm.keyMoments) ? fm.keyMoments : [];
   if (!fm.videoVerified || !fm.videoUrl || moments.length === 0) return null;
   return (
-    <ul>
+    <ul className="xd-moments">
       {moments.map((m) => {
         const sec = parseClock(m.start);
         const href = sec == null ? fm.videoUrl : videoUrlAt(fm.videoUrl, sec);

@@ -2,6 +2,7 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import { VisBadge } from '../components';
+import modules from '../data/modules.json';
 
 const entries = [
   { title: '初学者主路径', to: '/paths', vis: 'core', desc: '基础入门（M01）→ 安全开发（M03）→ 结课作业。' },
@@ -13,12 +14,14 @@ export default function Home() {
   return (
     <Layout title="首页" description="网络安全初学者结构化自学站">
       <header className="xd-hero">
-        <h1>网络安全初学者自学站</h1>
-        <p>把一套公开的网络安全视频课程，整理成有顺序、有进度的自学笔记。</p>
-        <Link className="button button--primary button--lg" to="/paths">查看学习路径</Link>{' '}
-        <Link className="button button--secondary button--lg" to="/modules/m01/m01-d01">从第 1 天开始</Link>
+        <div className="xd-hero-inner">
+          <h1>网络安全初学者自学站</h1>
+          <p>把一套公开的网络安全视频课程，整理成有顺序、有进度的自学笔记。</p>
+          <Link className="button button--primary button--lg" to="/paths">查看学习路径</Link>{' '}
+          <Link className="button button--secondary button--lg" to="/modules/m01/m01-d01">从第 1 天开始</Link>
+        </div>
       </header>
-      <main className="container" style={{ paddingBottom: '3rem' }}>
+      <main className="container xd-home" style={{ paddingBottom: '4rem' }}>
         <h2>三条学习路径</h2>
         <div className="xd-grid">
           {entries.map((e) => (
@@ -27,6 +30,16 @@ export default function Home() {
               <VisBadge v={e.vis} />
               <p>{e.desc}</p>
             </div>
+          ))}
+        </div>
+        <h2>课程模块（{modules.length}）</h2>
+        <div className="xd-mod-grid">
+          {modules.map((m) => (
+            <Link className="xd-mod" to={m.path} key={m.id}>
+              <div className="xd-mod-id">{m.id}</div>
+              <div className="xd-mod-title">{m.title}</div>
+              <div className="xd-mod-meta"><span>课程日 {m.days}</span><VisBadge v={m.visibility} /></div>
+            </Link>
           ))}
         </div>
         <h2>本期公告</h2>
