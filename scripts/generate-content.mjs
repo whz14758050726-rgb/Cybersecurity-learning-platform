@@ -97,6 +97,7 @@ for (const [i, l] of lessons.entries()) {
     `  - ${q(`TODO：用自己的话说明「${topic}」要解决什么问题`)}`,
     `  - ${q('TODO：说清本讲 2–3 个核心概念及相互关系')}`,
     `  - ${q('TODO：能指出本讲涉及的一处常见安全风险及其成因')}`,
+    'keyMoments: []',
     `keywords: ${flow(TOPIC_KW(l.title.replace(/^[^：]*：/, '')))}`,
     `quizId: ${l.quizId ? q(l.quizId) : '""'}`,
     `labId: ${l.labId ? q(l.labId) : '""'}`,
@@ -115,11 +116,9 @@ for (const [i, l] of lessons.entries()) {
 用 3–5 句话写本讲摘要。
 :::
 
-## 视频时间轴
+## 核心重点时间段
 
-:::note TODO
-按视频画面整理时间轴。
-:::
+<KeyMoments />
 
 ## 关键点总结
 

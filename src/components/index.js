@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useId } from 'react';
 import Link from '@docusaurus/Link';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import lessonsData from '@site/src/data/lessons.json';
 import modulesData from '@site/src/data/modules.json';
+import { parseClock, videoUrlAt } from '@site/src/lib/clock.mjs';
 import { useProgress } from './storage';
 
 const VIS = { core: '核心', elective: '选修', advanced: '进阶' };
@@ -11,6 +12,33 @@ const BASE_VIDEO = 'https://www.bilibili.com/video/BV123yAYMEwb/';
 const LEVEL = { 1: '入门', 2: '进阶', 3: '高阶' };
 
 const lessonById = Object.fromEntries(lessonsData.map((l) => [l.id, l]));
+
+export function DoneCheckbox({ lessonId, label }) {
+  const uid = useId();
+  const { progress, setLesson } = useProgress();
+  const done = progress[lessonId]?.status === 'done';
+  return (
+    <label htmlFor={uid} onClick={(e) => e.stopPropagation()}>
+      <input
+        id={uid}
+        type="checkbox"
+        checked={!!done}
+        aria-label={label || '已学完'}
+        onClick={(e) => e.stopPropagation()}
+        onChange={(e) => {
+          e.stopPropagation();
+          setLesson(
+            lessonId,
+            e.target.checked
+              ? { status: 'done', videoConfirmedAt: new Date().toISOString() }
+              : { status: 'not_started', videoConfirmedAt: null },
+          );
+        }}
+      />
+      {label ? ` ${label}` : null}
+    </label>
+  );
+}
 
 export function VisBadge({ v }) { return <span className={`xd-badge ${v}`}>{VIS[v] || v}</span>; }
 export function StatusBadge({ s }) { return <span className={`xd-badge ${s}`}>{STATUS[s] || s}</span>; }
@@ -32,6 +60,7 @@ export function LessonHeader() {
     : 'B 站合集';
   return (
     <div className="xd-box">
+      {fm.id && <p style={{ marginTop: 0 }}><DoneCheckbox lessonId={fm.id} label="已学完" /></p>}
       <div className="badge-row">
         <VisBadge v={fm.visibility} />
         <StatusBadge s={fm.contentStatus} />
@@ -83,24 +112,32 @@ export function QuizPlaceholder() {
   );
 }
 
-// 进度：学员自己确认看完；不追踪 B 站播放数据（本期存 localStorage）
+export function KeyMoments() {
+  const { frontMatter: fm } = useDoc();
+  const moments = Array.isArray(fm.keyMoments) ? fm.keyMoments : [];
+  if (!fm.videoVerified || !fm.videoUrl || moments.length === 0) return null;
+  return (
+    <ul>
+      {moments.map((m) => {
+        const sec = parseClock(m.start);
+        const href = sec == null ? fm.videoUrl : videoUrlAt(fm.videoUrl, sec);
+        return (
+          <li key={`${m.start}-${m.title}`}>
+            <a href={href} target="_blank" rel="noopener noreferrer">{m.start}–{m.end} {m.title}</a>
+            {m.note ? ` ${m.note}` : ''}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function LessonProgress() {
   const { frontMatter: fm } = useDoc();
-  const { progress, ready, setLesson } = useProgress();
-  const cur = progress[fm.id] || { status: 'not_started' };
-  const hasQuiz = !!fm.quizId;
+  if (!fm.id) return null;
   return (
     <div className="xd-box">
-      <strong>我的进度（本机 localStorage 占位）：</strong>{' '}
-      {ready ? { not_started: '未开始', watching: '学习中', done: '已完成' }[cur.status] : '…'}
-      <div style={{ marginTop: '.5rem', display: 'flex', gap: '.5rem', flexWrap: 'wrap' }}>
-        <button className="button button--sm button--secondary" onClick={() => setLesson(fm.id, { status: 'watching' })}>标记学习中</button>
-        <button
-          className="button button--sm button--primary"
-          onClick={() => setLesson(fm.id, { status: 'done', videoConfirmedAt: new Date().toISOString() })}
-        >我已看完视频{hasQuiz ? '（测验接入后还需达到及格线）' : ''}，标记完成</button>
-        <button className="button button--sm button--link" onClick={() => setLesson(fm.id, { status: 'not_started', videoConfirmedAt: null })}>重置</button>
-      </div>
+      <DoneCheckbox lessonId={fm.id} label="已学完" />
     </div>
   );
 }
@@ -132,10 +169,11 @@ export function ModuleOverview() {
           <div className="xd-progress-bar"><div style={{ width: `${pct}%` }} /></div>
           <h2>课时列表</h2>
           <table>
-            <thead><tr><th>课程日</th><th>课时</th><th>状态</th><th>我的进度</th></tr></thead>
+            <thead><tr><th>学完</th><th>课程日</th><th>课时</th><th>状态</th><th>我的进度</th></tr></thead>
             <tbody>
               {items.map((l) => (
                 <tr key={l.id}>
+                  <td><DoneCheckbox lessonId={l.id} /></td>
                   <td>{l.courseDay}{l.courseDayEnd ? `–${l.courseDayEnd}` : ''}</td>
                   <td><Link to={l.path}>{l.title}</Link>{l.optional && ' （选看）'}</td>
                   <td><StatusBadge s={l.contentStatus} /></td>
