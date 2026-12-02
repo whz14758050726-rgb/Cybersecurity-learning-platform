@@ -47,7 +47,7 @@
     "path": "/modules/m04",
     "pathBelongs": "应用安全",
     "phase1": "1 篇自写「Web 安全概念导读」+ 目录",
-    "summary": "按漏洞类别理解成因与防御。本站只写概念、原理与防御，不写利用步骤。",
+    "summary": "按漏洞类别理解 Web 应用常见问题的成因。第一期有 1 篇概念导读和目录。",
     "daysTodo": false,
     "lessonCount": 1
   },
@@ -125,7 +125,7 @@
     "path": "/modules/m10",
     "pathBelongs": "应用安全",
     "phase1": "目录",
-    "summary": "在授权范围内发现与验证漏洞的方法论与流程。第一期仅提供目录。",
+    "summary": "发现与验证漏洞的方法论与流程。第一期仅提供目录。",
     "daysTodo": false,
     "lessonCount": 0
   },
@@ -150,8 +150,8 @@
     "sortOrder": 12,
     "path": "/modules/m12",
     "pathBelongs": "进阶",
-    "phase1": "折叠目录",
-    "summary": "进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。",
+    "phase1": "目录",
+    "summary": "权限提升。第一期为目录。",
     "daysTodo": false,
     "lessonCount": 0
   },
@@ -163,8 +163,8 @@
     "sortOrder": 13,
     "path": "/modules/m13",
     "pathBelongs": "进阶",
-    "phase1": "折叠目录",
-    "summary": "进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。",
+    "phase1": "目录",
+    "summary": "免杀相关概念。第一期为目录。",
     "daysTodo": false,
     "lessonCount": 0
   },
@@ -176,8 +176,8 @@
     "sortOrder": 14,
     "path": "/modules/m14",
     "pathBelongs": "进阶",
-    "phase1": "折叠目录",
-    "summary": "进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。",
+    "phase1": "目录",
+    "summary": "内网与域环境。第一期为目录。",
     "daysTodo": false,
     "lessonCount": 0
   },
@@ -189,8 +189,8 @@
     "sortOrder": 15,
     "path": "/modules/m15",
     "pathBelongs": "进阶",
-    "phase1": "折叠目录",
-    "summary": "进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。",
+    "phase1": "目录",
+    "summary": "红队与 APT 相关概念。第一期为目录。",
     "daysTodo": false,
     "lessonCount": 0
   },

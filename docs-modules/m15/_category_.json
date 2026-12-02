@@ -1,6 +1,5 @@
 {
-  "label": "🔒 M15 红队 APT",
+  "label": "M15 红队 APT",
   "position": 15,
-  "collapsed": true,
-  "className": "sidebar-advanced"
+  "collapsed": true
 }

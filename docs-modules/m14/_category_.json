@@ -1,6 +1,5 @@
 {
-  "label": "🔒 M14 内网域渗透",
+  "label": "M14 内网域渗透",
   "position": 14,
-  "collapsed": true,
-  "className": "sidebar-advanced"
+  "collapsed": true
 }

@@ -141,7 +141,7 @@ drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- 勾选授权声明
+-- 写入 consent_signed_at
 create or replace function public.sign_consent() returns void
 language sql security definer set search_path = public as $$
   update public.profiles set consent_signed_at = coalesce(consent_signed_at, now()) where id = auth.uid();
@@ -198,7 +198,7 @@ begin
   insert into public.quiz_attempts (quiz_id, user_id, answers, score, passed)
   values (p_quiz_id, v_uid, p_answers, v_score, v_passed);
 
-  -- 伦理门槛：测验通过且已勾选授权声明 -> 写入 ethics_passed_at
+  -- 门槛测验通过后写入 ethics_passed_at
   if v_quiz.is_gate and v_passed then
     update public.profiles
        set ethics_passed_at = coalesce(ethics_passed_at, now())

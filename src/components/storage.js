@@ -43,7 +43,6 @@ export function useEthics() {
   const [state, ready] = useStored(ETHICS_KEY);
   const update = useCallback((patch) => write(ETHICS_KEY, { ...read(ETHICS_KEY), ...patch }), []);
   const reset = useCallback(() => write(ETHICS_KEY, {}), []);
-  // 与文档一致：测验通过 且 已勾选授权声明，才算解锁
   const unlocked = !!(state.consentSignedAt && state.passedAt);
   return { state, ready, unlocked, update, reset };
 }

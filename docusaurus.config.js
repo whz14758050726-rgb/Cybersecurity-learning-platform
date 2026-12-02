@@ -9,7 +9,7 @@ const docsCommon = {
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: '网络安全初学者自学站',
-  tagline: '先学伦理与授权，再按路径自学；只讲概念、原理与防御',
+  tagline: '按路径整理的网络安全自学笔记',
   favicon: 'img/favicon.svg',
   url: 'https://whz14758050726-rgb.github.io',
   baseUrl: '/Cybersecurity-learning-platform/',
@@ -48,7 +48,7 @@ const config = {
       items: [
         { to: '/paths', label: '学习路径', position: 'left' },
         { to: '/modules', label: '课程模块', position: 'left', activeBasePath: '/modules' },
-        { to: '/ethics', label: '伦理与授权', position: 'left', activeBasePath: '/ethics' },
+        { to: '/ethics', label: '法律常识', position: 'left', activeBasePath: '/ethics' },
         { to: '/labs', label: '实验', position: 'left', activeBasePath: '/labs' },
         { to: '/kb', label: '知识库', position: 'left', activeBasePath: '/kb' },
         { to: '/me', label: '我的学习', position: 'right' },
@@ -57,8 +57,7 @@ const config = {
     },
     footer: {
       style: 'dark',
-      copyright:
-        '本站为非官方学习笔记站点：视频仅外链 B 站正版，不下载、不转存、不搬运讲义和评论区资料。练习只在自建或明确授权的环境中进行。',
+      copyright: '网络安全初学者自学站',
     },
     prism: { theme: prismThemes.github, darkTheme: prismThemes.dracula },
   },

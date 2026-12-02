@@ -30,7 +30,7 @@ sidebar_position: 0
 
 # 课程模块总览
 
-18 个模块，可见性分三档：**核心**（直接显示）、**选修**（显示，标注前置）、**进阶**（默认折叠，需通过伦理单元并勾选授权声明后才显示课时列表）。
+18 个模块，可见性分三档：**核心**、**选修**（标注前置）、**进阶**。
 
 <ModuleTable />
 
@@ -42,13 +42,11 @@ M01、M03 为全部课时页（draft）；M16 为课时骨架（stub）；M04 �
 // ---------- 模块 ----------
 for (const [i, m] of modules.entries()) {
   const dir = path.join(out, m.id.toLowerCase());
-  const adv = m.visibility === 'advanced';
   const lessonIds = lessons.filter((l) => l.module === m.id).map((l) => l.id);
   write(path.join(dir, '_category_.json'), JSON.stringify({
-    label: `${adv ? '🔒 ' : ''}${m.id} ${m.title}`,
+    label: `${m.id} ${m.title}`,
     position: i + 1,
     collapsed: !(m.id === 'M01' || m.id === 'M03'),
-    className: adv ? 'sidebar-advanced' : undefined,
   }, null, 2) + '\n');
 
   const fm = [
@@ -62,15 +60,12 @@ for (const [i, m] of modules.entries()) {
     `summary: ${q(m.summary)}`,
     `prerequisites: ${flow(m.prerequisites ?? [])}`,
     `lessons:${list(lessonIds)}`,
-    ...(adv ? ['unlockRule: ethics_passed'] : []),
     `pathBelongs: ${q(m.path)}`,
     `phase1Status: ${q(m.phase1)}`,
     ...(m.daysTodo ? ['courseDaysTodo: true'] : []),
     '---',
   ].join('\n');
-  const body = adv
-    ? `\n<AdvancedGate>\n\n<ModuleOverview />\n\n</AdvancedGate>\n`
-    : `\n<ModuleOverview />\n`;
+  const body = `\n<ModuleOverview />\n`;
   write(path.join(dir, 'index.mdx'), fm + '\n' + body);
 }
 
@@ -102,8 +97,6 @@ for (const [i, l] of lessons.entries()) {
     `  - ${q(`TODO：用自己的话说明「${topic}」要解决什么问题`)}`,
     `  - ${q('TODO：说清本讲 2–3 个核心概念及相互关系')}`,
     `  - ${q('TODO：能指出本讲涉及的一处常见安全风险及其成因')}`,
-    'defenseFocus:',
-    `  - ${q('TODO：写 1–3 条对应的防御 / 检测要点（不写利用步骤）')}`,
     `keywords: ${flow(TOPIC_KW(l.title.replace(/^[^：]*：/, '')))}`,
     `quizId: ${l.quizId ? q(l.quizId) : '""'}`,
     `labId: ${l.labId ? q(l.labId) : '""'}`,
@@ -113,42 +106,31 @@ for (const [i, l] of lessons.entries()) {
     '---',
   ].join('\n');
 
-  const adv = l.visibility === 'advanced';
-  const gate = (txt) => (adv ? `\n<AdvancedGate>\n\n${txt.trim()}\n\n</AdvancedGate>\n` : txt);
-  const note = l.note ? `\n:::caution 写作边界\n${l.note}\n:::\n` : '';
   const core = `
 <LessonHeader />
-${note}
+
 ## 本讲在讲什么
-${gate(`
+
 :::note TODO
-用 3–5 句话**自己写**本讲摘要（不搬讲义、不贴视频字幕）。
+用 3–5 句话写本讲摘要。
 :::
-`)}
-## 核心概念
-${gate(`
+
+## 视频时间轴
+
 :::note TODO
-列出 3–5 个核心概念与原理；只写「是什么、为什么」，**不写利用步骤、PoC、payload、工具命令参数组合**。
+按视频画面整理时间轴。
 :::
-`)}
-## 防御与检测要点
-${gate(`
+
+## 关键点总结
+
 :::note TODO
-至少 3 条防御 / 检测要点（见页面顶部 \`defenseFocus\`）。
+列出本讲关键点。
 :::
-`)}
+
 ## 自测
 
 <QuizPlaceholder />
 
-> 练习（如有）只能在自建或明确授权的环境中进行（本机 Docker 靶场、学校实验室），本站只写实验目标与完成标准。
-
-## 延伸阅读
-${gate(`
-:::note TODO
-补充公开文档链接（如 OWASP、官方文档）。**不要放视频转存、讲义转存或评论区资料。**
-:::
-`)}
 <LessonProgress />
 `;
   const body = core;

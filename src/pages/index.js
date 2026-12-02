@@ -4,7 +4,7 @@ import Link from '@docusaurus/Link';
 import { VisBadge } from '../components';
 
 const entries = [
-  { title: '初学者主路径', to: '/paths', vis: 'core', desc: '伦理单元 → 基础入门（M01）→ 安全开发（M03）→ 结课作业。' },
+  { title: '初学者主路径', to: '/paths', vis: 'core', desc: '基础入门（M01）→ 安全开发（M03）→ 结课作业。' },
   { title: '应用安全路径', to: '/paths', vis: 'elective', desc: '信息打点、Web、服务、APP、云、代码审计等选修模块（第一期仅目录）。' },
   { title: '蓝队路径', to: '/paths', vis: 'core', desc: '应急响应、日志分析、检测规则与溯源报告（第一期为骨架）。' },
 ];
@@ -14,15 +14,11 @@ export default function Home() {
     <Layout title="首页" description="网络安全初学者结构化自学站">
       <header className="xd-hero">
         <h1>网络安全初学者自学站</h1>
-        <p>把一套公开的网络安全视频课程，整理成「有顺序、有进度、有边界」的自学路径。<br />我们只写概念、原理与防御 / 检测要点，不写攻击操作清单。</p>
-        <Link className="button button--primary button--lg" to="/ethics/e00">先读伦理与授权单元</Link>{' '}
-        <Link className="button button--secondary button--lg" to="/paths">查看学习路径</Link>
+        <p>把一套公开的网络安全视频课程，整理成有顺序、有进度的自学笔记。</p>
+        <Link className="button button--primary button--lg" to="/paths">查看学习路径</Link>{' '}
+        <Link className="button button--secondary button--lg" to="/modules/m01/m01-d01">从第 1 天开始</Link>
       </header>
       <main className="container" style={{ paddingBottom: '3rem' }}>
-        <div className="xd-box">
-          <strong>⚠️ 先读伦理单元：</strong>
-          进阶对抗类模块默认折叠，需要先通过伦理测验并勾选授权声明才会显示课时列表。所有练习只能在自建或明确授权的环境中进行。
-        </div>
         <h2>三条学习路径</h2>
         <div className="xd-grid">
           {entries.map((e) => (
@@ -36,12 +32,12 @@ export default function Home() {
         <h2>本期公告</h2>
         <div className="xd-box todo">
           <p style={{ marginBottom: 0 }}>
-            <strong>第一版骨架（内部预览）：</strong>M01 基础入门 11 篇、M03 安全开发 19 篇为 draft 占位页，内容待撰写；视频分 P 号待核对。
+            <strong>第一版：</strong>M01 第 1 天已有笔记，其余 M01 / M03 课时仍是占位；视频分 P 号除第 1 天外待核对。
             「我的学习」目前使用本机 localStorage 保存进度，尚未接入登录。
           </p>
         </div>
         <p>
-          <Link to="/modules">课程模块（18）</Link> · <Link to="/labs">实验</Link> · <Link to="/kb">知识库</Link> · <Link to="/me">我的学习</Link> · <Link to="/about">关于与版权说明</Link>
+          <Link to="/modules">课程模块（18）</Link> · <Link to="/labs">实验</Link> · <Link to="/kb">知识库</Link> · <Link to="/me">我的学习</Link> · <Link to="/about">关于</Link>
         </p>
       </main>
     </Layout>

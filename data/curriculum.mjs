@@ -16,7 +16,7 @@ export const modules = [
   { id: 'M03', title: '安全开发', days: [22, 40], visibility: 'core', path: '初学者主路径', phase1: '全部课时页',
     summary: '通过 PHP、JS、JavaEE 三条线的小应用，理解常见机制（会话、上传、模板、序列化、鉴权）及其安全设计与加固。' },
   { id: 'M04', title: 'Web 攻防', days: [41, 77], visibility: 'elective', path: '应用安全', phase1: '1 篇自写「Web 安全概念导读」+ 目录',
-    summary: '按漏洞类别理解成因与防御。本站只写概念、原理与防御，不写利用步骤。', prerequisites: ['M01', 'M03'] },
+    summary: '按漏洞类别理解 Web 应用常见问题的成因。第一期有 1 篇概念导读和目录。', prerequisites: ['M01', 'M03'] },
   { id: 'M05', title: '服务攻防', days: [78, 84], visibility: 'elective', path: '应用安全', phase1: '目录',
     summary: '常见服务组件的安全配置与风险认识。第一期仅提供目录。', prerequisites: ['M01'] },
   { id: 'M06', title: 'APP 攻防', days: [85, 90], visibility: 'elective', path: '应用安全', phase1: '目录',
@@ -28,17 +28,17 @@ export const modules = [
   { id: 'M09', title: '云安全', days: [93, 100], visibility: 'elective', path: '应用安全', phase1: '目录',
     summary: '云上资源的访问控制、配置风险与审计。第一期仅提供目录。', prerequisites: ['M01'] },
   { id: 'M10', title: '漏洞发现', days: [101, 104], visibility: 'elective', path: '应用安全', phase1: '目录',
-    summary: '在授权范围内发现与验证漏洞的方法论与流程。第一期仅提供目录。', prerequisites: ['M04'] },
+    summary: '发现与验证漏洞的方法论与流程。第一期仅提供目录。', prerequisites: ['M04'] },
   { id: 'M11', title: '代码审计', days: [105, 130], visibility: 'elective', path: '应用安全（安全开发进阶）', phase1: '目录',
     summary: '读代码找安全缺陷的思路，是安全开发的进阶。第二期候选接在 M03 之后。', prerequisites: ['M03'] },
-  { id: 'M12', title: '权限提升', days: [131, 143], visibility: 'advanced', path: '进阶', phase1: '折叠目录',
-    summary: '进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。', prerequisites: ['M08'] },
-  { id: 'M13', title: '免杀对抗', days: [144, 167], visibility: 'advanced', path: '进阶', phase1: '折叠目录',
-    summary: '进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。', prerequisites: ['M08'] },
-  { id: 'M14', title: '内网域渗透', days: [168, 200], visibility: 'advanced', path: '进阶', phase1: '折叠目录',
-    summary: '进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。', prerequisites: ['M12'] },
-  { id: 'M15', title: '红队 APT', days: [201, 212], visibility: 'advanced', path: '进阶', phase1: '折叠目录',
-    summary: '进阶对抗类模块，仅放概念摘要与防御检测要点；需先通过伦理单元并勾选授权声明。', prerequisites: ['M14'] },
+  { id: 'M12', title: '权限提升', days: [131, 143], visibility: 'advanced', path: '进阶', phase1: '目录',
+    summary: '权限提升。第一期为目录。', prerequisites: ['M08'] },
+  { id: 'M13', title: '免杀对抗', days: [144, 167], visibility: 'advanced', path: '进阶', phase1: '目录',
+    summary: '免杀相关概念。第一期为目录。', prerequisites: ['M08'] },
+  { id: 'M14', title: '内网域渗透', days: [168, 200], visibility: 'advanced', path: '进阶', phase1: '目录',
+    summary: '内网与域环境。第一期为目录。', prerequisites: ['M12'] },
+  { id: 'M15', title: '红队 APT', days: [201, 212], visibility: 'advanced', path: '进阶', phase1: '目录',
+    summary: '红队与 APT 相关概念。第一期为目录。', prerequisites: ['M14'] },
   { id: 'M16', title: '蓝队技能', days: [213, 238], visibility: 'core', path: '蓝队路径', phase1: '模块页 + 课时骨架 + 3 篇完整课时',
     summary: '应急响应、日志分析、检测规则与溯源报告：把攻击知识转化为检测与处置能力。', prerequisites: ['M01'] },
   { id: 'M17', title: 'SRC 与技术分享', days: [239, 240], visibility: 'elective', path: '应用安全收尾', phase1: '目录 + 正规 SRC 规则导读',
@@ -107,7 +107,7 @@ const m16 = [
   [232, 233, '用 Python 做情报查询与推送', 'stub'],
   [234, 234, 'Sigma 规则、SIEM / SOC', 'stub'],
   [235, 235, '溯源分析思路', 'stub'],
-  [236, 237, '溯源反制（进阶，折叠）', 'stub'],
+  [236, 237, '溯源反制', 'stub'],
   [238, 238, '报告书写、值守日报、简历模板', 'full'],
 ];
 
@@ -126,7 +126,7 @@ m01.forEach(([d, t]) => {
     videoDuration: fmtDur(d), visibility: 'core', level: 1,
     prerequisites: d === 1 ? [] : [`m01-d${String(d - 1).padStart(2, '0')}`],
     estimatedMinutes: est(d), contentStatus: 'draft', optional: d === 5,
-    note: d === 5 ? '选看，建议学完伦理单元后再看。本站课时页只讲网络连接方向与防火墙出入站的概念。' : '',
+    note: '',
   });
 });
 m03.forEach(([d, t]) => {
@@ -135,7 +135,7 @@ m03.forEach(([d, t]) => {
     videoDuration: fmtDur(d), visibility: 'core', level: d >= 32 ? 2 : 1,
     prerequisites: d === 22 ? [] : [`m03-d${d - 1}`],
     estimatedMinutes: est(d), contentStatus: 'draft', optional: false,
-    note: d >= 34 && d <= 37 ? '本讲只写 Java 机制与组件风险的原理、成因和加固方法（升级组件、禁用不需要的功能、输入校验）。' : '',
+    note: '',
     quizId: `q-m03-d${d}`, labId: d === 22 || d === 23 || d === 24 ? 'lab-guestbook' : '',
   });
 });
@@ -160,24 +160,21 @@ lessons.push({
 });
 
 export const ethics = [
-  { id: 'e00', title: '入站须知', points: ['本站目的', '视频版权说明', '练习边界'] },
-  { id: 'e01', title: '法律与授权', points: ['网络安全法与刑法相关条款（链到官方原文）', '什么算授权', '书面授权的样子'] },
-  { id: 'e02', title: '靶场与实验边界', points: ['只在本机、实验室或明确授权的平台练习', '禁止对学校、公司或他人系统「试一下」'] },
-  { id: 'e03', title: '负责任披露与 SRC 规则', points: ['发现问题怎么报', '各家 SRC 的测试范围规则怎么读'] },
+  { id: 'index', title: '法律常识', points: ['网络安全法、刑法、数据安全法、个人信息保护法（链到官方原文）', 'SRC 规则怎么读'] },
 ];
 
 export const paths = [
   { id: 'p-beginner', title: '初学者主路径', visibility: 'core',
-    description: '伦理单元 → 基础入门 → 安全开发 → 结课作业（lab-guestbook）。',
-    items: ['e:e00', 'e:e01', 'e:e02', 'e:e03', 'm:M01', 'm:M03', 'lab:lab-guestbook'] },
+    description: '基础入门 → 安全开发 → 结课作业（lab-guestbook）。',
+    items: ['m:M01', 'm:M03', 'lab:lab-guestbook'] },
   { id: 'p-appsec', title: '应用安全路径', visibility: 'elective',
     description: '在主路径之后，选修 M02、M04–M11 与 M17。第一期只有目录和 1 篇 Web 概念导读。',
     items: ['m:M02', 'm:M04', 'm:M05', 'm:M06', 'm:M07', 'm:M08', 'm:M09', 'm:M10', 'm:M11', 'm:M17'] },
   { id: 'p-blue', title: '蓝队路径', visibility: 'core',
     description: '应急响应、日志分析、检测规则与溯源报告。第一期 16 个课时骨架（含 3 篇计划写成完整样板）。',
     items: ['m:M16'] },
-  { id: 'p-advanced', title: '进阶路径（折叠）', visibility: 'advanced',
-    description: '进阶对抗类模块，需先通过伦理单元并勾选授权声明才显示课时列表。只放概念摘要与防御检测要点。',
+  { id: 'p-advanced', title: '进阶路径', visibility: 'advanced',
+    description: '权限提升、免杀、内网与红队相关模块。第一期为目录。',
     items: ['m:M12', 'm:M13', 'm:M14', 'm:M15'] },
 ];
 
