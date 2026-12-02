@@ -1,10 +1,11 @@
-import React, { useId } from 'react';
+import React, { useId, useLayoutEffect, useRef, useState } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import Link from '@docusaurus/Link';
 import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import lessonsData from '@site/src/data/lessons.json';
 import modulesData from '@site/src/data/modules.json';
 import { parseClock, videoUrlAt } from '@site/src/lib/clock.mjs';
-import { useProgress } from './storage';
+import { useProgress, useSegments } from './storage';
 
 const VIS = { core: '核心', elective: '选修', advanced: '进阶' };
 const STATUS = { stub: 'stub 骨架', draft: 'draft 草稿', reviewed: 'reviewed 已审' };
@@ -50,6 +51,11 @@ export function AdvancedGate({ children }) {
 // ---------- 课时页 ----------
 export function LessonHeader() {
   const { frontMatter: fm } = useDoc();
+  const moments = Array.isArray(fm.keyMoments) ? fm.keyMoments : [];
+  const count = moments.length;
+  const { checked } = useSegments(fm.id, count);
+  const watched = moments.filter((_, index) => checked[index] === true).length;
+  const progressLabel = useId();
   const day = Array.isArray(fm.courseDay) ? `${fm.courseDay[0]}–${fm.courseDay[1]}` : fm.courseDay;
   const videoUrl = String(fm.videoUrl || '');
   const partMatch = videoUrl.match(/[?&]p=(\d+)/);
@@ -61,6 +67,15 @@ export function LessonHeader() {
   return (
     <div className="xd-box">
       {fm.id && <p style={{ marginTop: 0 }}><DoneCheckbox lessonId={fm.id} label="已学完" /></p>}
+      {count > 0 && (
+        <div className="xd-lesson-segments">
+          <span id={progressLabel}>本课进度：{watched}/{count} 段已看完</span>
+          <div className="xd-progress-bar" role="progressbar" aria-labelledby={progressLabel}
+            aria-valuemin={0} aria-valuemax={count} aria-valuenow={watched}>
+            <div style={{ width: `${watched / count * 100}%` }} />
+          </div>
+        </div>
+      )}
       <div className="badge-row">
         <VisBadge v={fm.visibility} />
         <StatusBadge s={fm.contentStatus} />
@@ -112,23 +127,88 @@ export function QuizPlaceholder() {
   );
 }
 
+export function Figure({ src, alt }) {
+  const url = useBaseUrl(src);
+  return <figure className="xd-lesson-figure"><img src={url} alt={alt} loading="lazy" /></figure>;
+}
+
+function MomentDrawer({ moment, onClose }) {
+  const dialog = useRef(null);
+  const closeButton = useRef(null);
+  const heading = useId();
+
+  useLayoutEffect(() => {
+    if (moment) {
+      const drawer = dialog.current;
+      drawer.showModal();
+      closeButton.current.focus();
+      // Flush the off-screen position before starting the slide transition.
+      drawer.getBoundingClientRect();
+      drawer.dataset.visible = 'true';
+    }
+  }, [moment]);
+
+  if (!moment) return null;
+  return (
+    <dialog ref={dialog} className="xd-moment-drawer" role="dialog" aria-modal="true"
+      aria-labelledby={heading} onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) event.currentTarget.close();
+      }}>
+      <div className="xd-moment-panel">
+        <button ref={closeButton} type="button" aria-label="关闭时间段详情"
+          onClick={() => dialog.current.close()}>✕</button>
+        <h3 id={heading}>{moment.title}</h3>
+        <p>{moment.start}{moment.end && `–${moment.end}`}</p>
+        {moment.detail.trim().split(/\n[ \t]*\n/).map((paragraph, index) => (
+          <p className="xd-moment-detail" key={index}>{paragraph}</p>
+        ))}
+        <a href={moment.href} target="_blank" rel="noopener noreferrer">去 B 站这一段看</a>
+      </div>
+    </dialog>
+  );
+}
+
 export function KeyMoments() {
   const { frontMatter: fm } = useDoc();
   const moments = Array.isArray(fm.keyMoments) ? fm.keyMoments : [];
+  const { checked, setSegment } = useSegments(fm.id, moments.length);
+  const [selected, setSelected] = useState(null);
+  const trigger = useRef(null);
   if (!fm.videoVerified || !fm.videoUrl || moments.length === 0) return null;
   return (
-    <ul className="xd-moments">
-      {moments.map((m) => {
-        const sec = parseClock(m.start);
-        const href = sec == null ? fm.videoUrl : videoUrlAt(fm.videoUrl, sec);
-        return (
-          <li key={`${m.start}-${m.title}`}>
-            <a href={href} target="_blank" rel="noopener noreferrer">{m.start}–{m.end} {m.title}</a>
-            {m.note ? ` ${m.note}` : ''}
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <ul className="xd-moments">
+        {moments.map((m, index) => {
+          const sec = parseClock(m.start);
+          const href = sec == null ? fm.videoUrl : videoUrlAt(fm.videoUrl, sec);
+          const hasDetail = typeof m.detail === 'string' && m.detail.trim();
+          return (
+            <li key={index}>
+              <div className="xd-moment-row">
+                <input type="checkbox" checked={checked[index] === true}
+                  aria-label={`标记已看完：${m.start} ${m.title}`}
+                  onChange={(event) => setSegment(index, event.target.checked)} />
+                {hasDetail ? (
+                  <button className="xd-moment-title" type="button" aria-haspopup="dialog"
+                    onClick={(event) => {
+                      trigger.current = event.currentTarget;
+                      setSelected({ ...m, href });
+                    }}>{m.title}</button>
+                ) : <span>{m.title}</span>}
+                <a className="xd-moment-time" href={href} target="_blank" rel="noopener noreferrer"
+                  aria-label={`去 B 站看 ${m.start} ${m.title}`}>{m.start}</a>
+              </div>
+              {!hasDetail && m.note && <div className="xd-moment-note">{m.note}</div>}
+            </li>
+          );
+        })}
+      </ul>
+      <MomentDrawer moment={selected} onClose={() => {
+        setSelected(null);
+        trigger.current?.focus();
+      }} />
+    </>
   );
 }
 

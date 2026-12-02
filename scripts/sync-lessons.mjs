@@ -28,6 +28,9 @@ for (const f of walk(modDir).filter((x) => x.endsWith('.mdx'))) {
     courseDay: Array.isArray(cd) ? cd[0] : cd,
     courseDayEnd: Array.isArray(cd) ? cd[1] : null,
     videoUrl: data.videoUrl, videoVerified: !!data.videoVerified, videoDuration: data.videoDuration || '',
+    ...(Array.isArray(data.keyMoments) && data.keyMoments.length
+      ? { segmentCount: data.keyMoments.length }
+      : {}),
     visibility: data.visibility, level: data.level, estimatedMinutes: data.estimatedMinutes,
     contentStatus: data.contentStatus, optional: !!data.optional,
     quizId: data.quizId || '', labId: data.labId || '',

@@ -152,3 +152,66 @@ input[type="checkbox"] {
 }
 .xd-moments a { color: var(--xd-accent); font-weight: 600; }
 .theme-doc-sidebar-menu .menu__list-item:has(input[type="checkbox"]) > .menu__link { margin-left: .2rem; }
+
+.xd-lesson-segments { margin: 0 0 1rem; }
+.xd-lesson-segments .xd-progress-bar { margin-top: .35rem; max-width: 18rem; }
+.xd-moment-row { display: flex; align-items: center; gap: .65rem; }
+.xd-moment-row input { flex: none; margin: 0; }
+.xd-moment-title {
+  border: 0;
+  padding: .15rem 0;
+  color: var(--xd-accent);
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.xd-moment-title:hover { text-decoration: underline; }
+.xd-moment-time { margin-inline-start: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.xd-moment-note { margin-inline-start: 1.65rem; color: var(--xd-muted); }
+
+.xd-moment-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(420px, 100vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  color: var(--xd-ink);
+  background: var(--ifm-background-color, #fff);
+  box-shadow: -8px 0 32px rgb(31 36 48 / 16%);
+  transform: translateX(100%);
+  transition: transform .25s ease-out;
+}
+.xd-moment-drawer::backdrop { background: rgb(31 36 48 / 50%); }
+.xd-moment-drawer[data-visible="true"] { transform: translateX(0); }
+.xd-moment-panel { min-height: 100%; padding: 1.25rem 1.5rem; }
+.xd-moment-panel button {
+  display: block;
+  margin: 0 0 .75rem auto;
+  padding: .35rem .65rem;
+  border: 1px solid var(--xd-line);
+  border-radius: 8px;
+  background: var(--xd-surface);
+  color: var(--xd-ink);
+  font: inherit;
+  cursor: pointer;
+}
+.xd-moment-detail { white-space: pre-line; }
+@media (prefers-reduced-motion: reduce) {
+  .xd-moment-drawer { transition: none; }
+}
+
+.xd-lesson-figure { margin: .75rem 0; }
+.xd-lesson-figure img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--xd-line);
+  border-radius: 10px;
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 204" role="img" aria-labelledby="title">
+  <title id="title">访问文件的几道关</title>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0L8 4L0 8Z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+  <rect width="560" height="204" fill="#fff"/>
+  <g fill="#eef2ff" stroke="#4f46e5" font-family='system-ui, "PingFang SC", "Microsoft YaHei", sans-serif' font-size="18" text-anchor="middle" dominant-baseline="central">
+    <style>text { fill: #252566; stroke: none; } g > path { fill: none; stroke-width: 2; }</style>
+    <rect x="20" y="22" width="150" height="60" rx="10"/><text x="95" y="52">目录权限</text>
+    <path d="M175 52 L198 52" marker-end="url(#arrow)"/>
+    <rect x="205" y="22" width="150" height="60" rx="10"/><text x="280" y="52">身份验证</text>
+    <path d="M361 52 L384 52" marker-end="url(#arrow)"/>
+    <rect x="390" y="22" width="150" height="60" rx="10"/><text x="465" y="40">文件处理</text><text x="465" y="64">MIME 类型</text>
+    <path d="M95 89 L95 123" marker-end="url(#arrow)"/>
+    <rect x="20" y="132" width="150" height="52" rx="10"/><text x="95" y="158">权限受限：401</text>
+    <path d="M465 89 L465 123" marker-end="url(#arrow)"/>
+    <rect x="369" y="132" width="171" height="52" rx="10"/><text x="454.5" y="158">显示、下载等</text>
+  </g>
+</svg>
