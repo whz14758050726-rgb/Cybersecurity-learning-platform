@@ -159,11 +159,11 @@ function MomentDrawer({ moment, onClose }) {
         <button ref={closeButton} type="button" aria-label="关闭时间段详情"
           onClick={() => dialog.current.close()}>✕</button>
         <h3 id={heading}>{moment.title}</h3>
-        <p>{moment.start}{moment.end && `–${moment.end}`}</p>
+        <p className="xd-moment-drawer-time">{moment.start}{moment.end && `–${moment.end}`}</p>
         {moment.detail.trim().split(/\n[ \t]*\n/).map((paragraph, index) => (
           <p className="xd-moment-detail" key={index}>{paragraph}</p>
         ))}
-        <a href={moment.href} target="_blank" rel="noopener noreferrer">去 B 站这一段看</a>
+        <a className="xd-moment-drawer-link" href={moment.href} target="_blank" rel="noopener noreferrer">去 B 站这一段看</a>
       </div>
     </dialog>
   );
